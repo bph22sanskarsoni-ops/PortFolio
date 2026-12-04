@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<title>Omkar Soni</title>
+<meta name="description" content="Omkar Soni - Class 8 student, coder, chess player and skater.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07060d;
+    --purple: #8b5cf6;
+    --purple-2: #c084fc;
+    --blue: #3b82f6;
+    --blue-2: #60a5fa;
+    --text: #f1eefb;
+    --muted: #a49cc2;
+    --glass: rgba(255, 255, 255, 0.07);
+    --glass-strong: rgba(255, 255, 255, 0.12);
+    --edge: rgba(255, 255, 255, 0.22);
+    --spring: cubic-bezier(.34, 1.35, .5, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Sora', 'Manrope', sans-serif; line-height: 1.1; }
+  .wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
+  .hidden { display: none !important; }
+
+  /* ---------- Background ---------- */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .17; will-change: transform; }
+  .orb.a { width: 480px; height: 480px; background: var(--purple); top: -140px; left: -120px; animation: drift1 22s ease-in-out infinite alternate; }
+  .orb.b { width: 420px; height: 420px; background: var(--blue); top: 35%; right: -160px; animation: drift2 26s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(120px, 160px) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-140px, -120px) scale(1.2); } }
+
+  /* ---------- Liquid glass base ---------- */
+  .glass {
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 50%, rgba(255,255,255,.05));
+    border: 1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.25),
+      0 18px 50px rgba(0,0,0,.45);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 72px 0 24px; scroll-margin-top: 20px; }
+  .eyebrow-title { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 700; letter-spacing: -.02em; }
+  .section-sub { color: var(--muted); margin-top: 8px; max-width: 52ch; }
+
+  /* ---------- About ---------- */
+  #about { padding-top: 56px; }
+  .hello {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 999px; font-size: .92rem; font-weight: 600; color: var(--text);
+  }
+  .hello i { width: 7px; height: 7px; border-radius: 50%; background: var(--purple-2); }
+  h1.name {
+    margin-top: 22px;
+    font-size: clamp(3rem, 13vw, 5.8rem);
+    font-weight: 800; letter-spacing: -.04em;
+    color: #fff;
+  }
+  .tagline { margin-top: 16px; font-size: clamp(1.05rem, 3.4vw, 1.3rem); color: var(--muted); max-width: 34ch; }
+  .about-card {
+    margin-top: 36px; border-radius: 28px; padding: 24px;
+    display: grid; gap: 22px;
+  }
+  @media (min-width: 720px) { .about-card { grid-template-columns: auto 1fr; padding: 30px; gap: 30px; align-items: center; } }
+  .mono {
+    width: 92px; height: 92px; border-radius: 30px; display: grid; place-items: center;
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -.03em;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.25);
+  }
+  .about-card p { color: #d9d3ee; max-width: 56ch; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 18px; }
+  .fact { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+  .fact span { display: block; font-size: .8rem; color: var(--muted); }
+  .fact b { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem; }
+
+  /* ---------- Skills + liquid lens ---------- */
+  .stage {
+    position: relative; margin-top: 28px; padding: 22px 18px 24px; border-radius: 28px;
+    transition: padding-bottom .7s var(--spring);
+  }
+  .group + .group { margin-top: 22px; }
+  .group h3 { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: 12px; padding-left: 6px; letter-spacing: .01em; transition: transform .7s var(--spring); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 2; }
+  .chip {
+    font: inherit; font-weight: 600; font-size: .98rem; color: var(--text); cursor: pointer;
+    padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.05);
+    transition: background .3s ease, border-color .3s ease, color .3s ease, transform .7s var(--spring);
+  }
+  .chip:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); }
+  .chip .lbl { display: inline-block; }
+  .chip.active { background: transparent; border-color: transparent; color: #fff; }
+  .chip.active .lbl { animation: floaty 3.2s ease-in-out infinite;  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(1.5px); }
+    50% { transform: translateY(-2.5px); }
+  }
+
+  /* Liquid glass slab: holds the chosen chip and its text, and slides between chips */
+  .lens {
+    position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
+    width: 0; height: 0; border-radius: 28px; opacity: 0; transform: translate(0,0) scale(.7);
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.2), rgba(255,255,255,0) 55%),
+      linear-gradient(135deg, rgba(139,92,246,.14), rgba(59,130,246,.08));
+    border: 1px solid rgba(255,255,255,.3);
+    -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.15);
+    backdrop-filter: blur(14px) saturate(190%) brightness(1.15);
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.4),
+      inset 0 -8px 18px rgba(255,255,255,.04),
+      0 14px 36px rgba(0,0,0,.5);
+    transition:
+      transform .7s var(--spring),
+      width .7s var(--spring),
+      height .7s var(--spring),
+      opacity .4s ease;
+    overflow: hidden;
+  }
+  .lens.on { opacity: 1; }
+  .lens.wob { animation: liquid .9s var(--spring); }
+  @keyframes liquid {
+    0%   { border-radius: 28px; }
+    35%  { border-radius: 44px 22px 40px 26px; }
+    70%  { border-radius: 24px 40px 24px 42px; }
+    100% { border-radius: 28px; }
+  }
+  .lens::after {
+    content: ''; position: absolute; top: -20%; bottom: -20%; width: 35%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent);
+    transform: skewX(-20deg);
+    animation: sheen 4s ease-in-out infinite;
+  }
+  @keyframes sheen { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+  .lens-body { position: absolute; left: 0; top: 0; padding: 0 20px 18px; }
+  .lens-body p { color: #d9d3ee; font-size: .95rem; line-height: 1.6; }
+  .lens-body p.swap { animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+  /* Bright pill that wraps the chosen chip inside the slab */
+  .hl {
+    position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
+    width: 0; height: 0; border-radius: 999px; opacity: 0; transform: translate(0,0) scale(.7);
+    background:
+      radial-gradient(120% 140% at 25% 15%, rgba(255,255,255,.32), rgba(255,255,255,0) 45%),
+      linear-gradient(135deg, rgba(139,92,246,.22), rgba(59,130,246,.14));
+    border: 1px solid rgba(255,255,255,.4);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.45), 0 6px 18px rgba(0,0,0,.35);
+    transition:
+      transform .7s var(--spring),
+      width .7s var(--spring),
+      height .7s var(--spring),
+      opacity .4s ease;
+  }
+  .hl.on { opacity: 1; }
+  .stage.noanim, .stage.noanim * { transition: none !important; }
+
+  /* ---------- Websites ---------- */
+  .sites { list-style: none; display: grid; gap: 14px; margin-top: 28px; }
+  @media (min-width: 640px) { .sites { grid-template-columns: repeat(2, 1fr); } }
+  .site {
+    display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 24px;
+    color: var(--text); text-decoration: none;
+    transition: transform .35s var(--spring), border-color .3s ease;
+  }
+  .site:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.35); }
+  .fav {
+    flex: none; width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center;
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.3rem;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  }
+  .site .t { min-width: 0; flex: 1; }
+  .site .t b { display: block; font-family: 'Sora', sans-serif; font-weight: 600; }
+  .site .t span { display: block; font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
+  .empty { color: var(--muted); margin-top: 24px; }
+
+  footer { padding: 56px 0 140px; text-align: center; color: var(--muted); font-size: .88rem; }
+
+  /* ---------- Floating nav island ---------- */
+  .island {
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    z-index: 50; display: flex; gap: 2px; padding: 6px; border-radius: 999px;
+    width: min(92vw, 380px);
+  }
+  .island .pill {
+    position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 999px; z-index: 0;
+    background:
+      radial-gradient(120% 140% at 25% 10%, rgba(255,255,255,.3), rgba(255,255,255,0) 50%),
+      linear-gradient(135deg, rgba(139,92,246,.2), rgba(59,130,246,.12));
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.4), 0 6px 18px rgba(0,0,0,.4);
+    transition: transform .6s var(--spring), width .6s var(--spring);
+  }
+  .nav-btn {
+    position: relative; z-index: 1; flex: 1; border: 0; background: none; cursor: pointer;
+    color: var(--muted); font: inherit; font-size: .74rem; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 6px 8px;
+    border-radius: 999px; transition: color .3s ease;
+  }
+  .nav-btn svg { width: 22px; height: 22px; }
+  .nav-btn.active { color: #fff; }
+
+  /* ---------- Admin ---------- */
+  .admin { padding: 48px 0 80px; }
+  .admin h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; }
+  .admin .sub { color: var(--muted); margin: 6px 0 18px; }
+  .back { color: var(--blue-2); }
+  .card { border-radius: 24px; padding: 22px; margin-top: 22px; }
+  .card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: .92rem; }
+  input {
+    width: 100%; padding: 13px 15px; font: inherit; color: var(--text);
+    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.2); border-radius: 14px;
+  }
+  input::placeholder { color: #6f6890; }
+  .btn {
+    margin-top: 18px; padding: 13px 22px; font: inherit; font-weight: 700; cursor: pointer;
+    background: #f1eefb; color: #07060d; border: 0; border-radius: 14px;
+  }
+  .btn.ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid rgba(255,255,255,.2); }
+  .del {
+    padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; color: var(--text);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); border-radius: 10px;
+  }
+  .del:hover { background: rgba(239,68,68,.25); border-color: rgba(239,68,68,.6); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .row:last-child { border-bottom: 0; }
+  .row .meta { min-width: 0; }
+  .row .meta strong { display: block; }
+  .row .meta span { display: block; font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
+  .msg { margin-top: 12px; min-height: 1.4em; font-weight: 500; }
+  .msg.err { color: #fca5a5; }
+  .msg.ok { color: #86efac; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+</div>
+
+<!-- ======================= PUBLIC PAGE ======================= -->
+<div id="publicView">
+  <main class="wrap">
+
+    <!-- 1. ABOUT -->
+    <section id="about">
+      <span class="hello glass"><i></i>Student of Class 8</span>
+      <h1 class="name">Omkar Soni</h1>
+      <p class="tagline">I code, play chess and skate. I like building things on the web.</p>
+
+      <div class="about-card glass">
+        <div class="mono" aria-hidden="true">OS</div>
+        <div>
+          <p>Hi, I'm Omkar. I'm a Class 8 student who loves computers. I write code in Python, HTML, CSS and JavaScript, and I build my own websites. Outside the screen, I play chess and go skating.</p>
+          <div class="facts">
+            <div class="fact"><span>Name</span><b>Omkar Soni</b></div>
+            <div class="fact"><span>Class</span><b>8</b></div>
+            <div class="fact"><span>Hobbies</span><b>Skating, web surfing</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SKILLS -->
+    <section id="skills">
+      <h2 class="eyebrow-title">Skills and hobbies</h2>
+      <p class="section-sub">Tap any one to learn more about it.</p>
+
+      <div class="stage glass" id="stage">
+        <div class="lens" id="lens"><div class="lens-body" id="lensBody" aria-live="polite"><p id="lensText"></p></div></div>
+        <div class="hl" id="hl" aria-hidden="true"></div>
+
+        <div class="group">
+          <h3>Skills</h3>
+          <div class="chips">
+            <button class="chip" type="button" data-key="chess" aria-pressed="false"><span class="lbl">Chess playing</span></button>
+            <button class="chip" type="button" data-key="skating" aria-pressed="false"><span class="lbl">Skating</span></button>
+            <button class="chip" type="button" data-key="computer" aria-pressed="false"><span class="lbl">Advanced computer</span></button>
+            <button class="chip" type="button" data-key="python" aria-pressed="false"><span class="lbl">Python</span></button>
+            <button class="chip" type="button" data-key="html" aria-pressed="false"><span class="lbl">HTML</span></button>
+            <button class="chip" type="button" data-key="css" aria-pressed="false"><span class="lbl">CSS</span></button>
+            <button class="chip" type="button" data-key="js" aria-pressed="false"><span class="lbl">JavaScript</span></button>
+            <button class="chip" type="button" data-key="hacking" aria-pressed="false"><span class="lbl">Basics of hacking</span></button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Hobbies</h3>
+          <div class="chips">
+            <button class="chip" type="button" data-key="hobby-skating" aria-pressed="false"><span class="lbl">Skating</span></button>
+            <button class="chip" type="button" data-key="surfing" aria-pressed="false"><span class="lbl">Web surfing</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WEBSITES -->
+    <section id="websites">
+      <h2 class="eyebrow-title">My websites</h2>
+      <p class="section-sub">Websites I have built. Tap one to open it.</p>
+      <ul class="sites" id="siteList"></ul>
+      <p class="empty hidden" id="siteEmpty">No websites added yet.</p>
+    </section>
+
+    <footer>&copy; Omkar Soni</footer>
+  </main>
+
+  <!-- Floating glass island -->
+  <nav class="island glass" id="island" aria-label="Page sections">
+    <span class="pill" id="pill" aria-hidden="true"></span>
+    <button class="nav-btn active" type="button" data-target="about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      About
+    </button>
+    <button class="nav-btn" type="button" data-target="skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+      Skills
+    </button>
+    <button class="nav-btn" type="button" data-target="websites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      Websites
+    </button>
+  </nav>
+</div>
+
+<!-- ======================= ADMIN PAGE (/khush) ======================= -->
+<div id="adminView" class="hidden">
+  <main class="wrap admin">
+    <h1>Admin panel</h1>
+    <p class="sub">Manage the websites shown on your page.</p>
+    <a class="back" href="/">Back to my page</a>
+
+    <div class="card glass hidden" id="setupWarn">
+      <h2>Firebase is not set up yet</h2>
+      <p>Open <code>index.html</code>, find <code>firebaseConfig</code> and paste your Firebase project values there.</p>
+    </div>
+
+    <div class="card glass" id="loginCard">
+      <h2>Log in</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Log in</button>
+        <p class="msg" id="loginMsg" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="card glass">
+        <h2>Add a website</h2>
+        <form id="addForm">
+          <label for="siteName">Website name</label>
+          <input id="siteName" type="text" maxlength="60" placeholder="Chatsapp" required>
+          <label for="siteUrl">Website link</label>
+          <input id="siteUrl" type="text" inputmode="url" placeholder="mysite.web.app" required>
+          <button class="btn" type="submit">Add website</button>
+          <p class="msg" id="addMsg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="card glass">
+        <h2>Your websites</h2>
+        <div id="adminList"></div>
+      </div>
+
+      <button class="btn ghost" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* =========================================================
+   1) PASTE YOUR FIREBASE CONFIG HERE
+   Firebase Console > Project settings > Your apps > Web app
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+/* Shown if Firebase is not set up or no websites were added yet */
+const DEFAULT_SITES = [
+  { name: "Chatsapp", url: "https://chatsapp-khush.web.app" }
+];
+
+/* Secret admin path: yourdomain/khush */
+const ADMIN_PATH = "khush";
+
+/* Text shown under the glass lens */
+const INFO = {
+  chess: {
+    title: "Chess playing",
+    text: "Chess teaches me to think a few moves ahead before I act. I like tactics, setting traps and learning new openings. The same patience helps me when I debug my code."
+  },
+  skating: {
+    title: "Skating",
+    text: "Skating is my favourite way to clear my head. It takes balance, practice and a lot of falling down before it feels smooth. It taught me that you only improve by trying again."
+  },
+  computer: {
+    title: "Advanced computer",
+    text: "I am comfortable going beyond the basics on a computer. I set up tools, fix problems and learn how software works inside. I enjoy figuring things out on my own."
+  },
+  python: {
+    title: "Python",
+    text: "Python is the language I use for logic, small programs and automation. Its clean style makes it easy to turn an idea into working code quickly."
+  },
+  html: {
+    title: "HTML",
+    text: "HTML is the skeleton of every page I build. I use it to structure content properly with headings, links, forms and sections."
+  },
+  css: {
+    title: "CSS",
+    text: "CSS is how I make my websites look good. I work with layouts, colours, spacing and animations so pages feel clean on both phone and desktop."
+  },
+  js: {
+    title: "JavaScript",
+    text: "JavaScript brings my pages to life with buttons, animations and real-time features. I use it to build apps that react to what people do."
+  },
+  hacking: {
+    title: "Basics of hacking",
+    text: "I am learning how systems can be attacked so that I can build safer websites. I only practise on my own projects and learning labs, never on other people's things."
+  },
+  "hobby-skating": {
+    title: "Skating (hobby)",
+    text: "Whenever I am not on a screen, I am usually skating. It keeps me active and gives me time to think about my next project."
+  },
+  surfing: {
+    title: "Web surfing",
+    text: "I love exploring the internet to find new websites, tools and ideas. A lot of what I know about coding comes from curiosity while surfing."
+  }
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+const configured = !firebaseConfig.apiKey.startsWith("PASTE");
+
+function cleanUrl(raw) {
+  let u = String(raw || "").trim();
+  if (!u) return null;
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  try {
+    const p = new URL(u);
+    if (p.protocol !== "http:" && p.protocol !== "https:") return null;
+    return p.href;
+  } catch (e) { return null; }
+}
+function niceHost(u) { try { return new URL(u).host; } catch (e) { return u; } }
+function setMsg(el, text, type) { el.textContent = text || ""; el.className = "msg" + (type ? " " + type : ""); }
+
+/* ---------------- routing ---------------- */
+const path = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+const isAdmin = path === ADMIN_PATH;
+$("publicView").classList.toggle("hidden", isAdmin);
+$("adminView").classList.toggle("hidden", !isAdmin);
+if (isAdmin) document.title = "Admin";
+
+/* ---------------- firebase ---------------- */
+let db = null, auth = null;
+if (configured) {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  auth = firebase.auth();
+}
+
+/* =========================================================
+   PUBLIC PAGE
+   ========================================================= */
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+function renderPublicSites(list) {
+  const ul = $("siteList");
+  ul.textContent = "";
+  $("siteEmpty").classList.toggle("hidden", list.length > 0);
+  list.forEach((s) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "site glass";
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    const fav = document.createElement("div");
+    fav.className = "fav";
+    fav.textContent = (s.name.trim()[0] || "?").toUpperCase();
+
+    const t = document.createElement("div");
+    t.className = "t";
+    const b = document.createElement("b");
+    b.textContent = s.name;
+    const sp = document.createElement("span");
+    sp.textContent = niceHost(s.url);
+    t.append(b, sp);
+
+    const icon = document.createElement("span");
+    icon.innerHTML = ARROW; // static icon markup only
+    a.append(fav, t, icon);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+}
+
+if (!isAdmin) {
+  /* ----- Sites list ----- */
+  if (configured) {
+    db.collection("sites").orderBy("createdAt", "asc").onSnapshot(
+      (snap) => {
+        const list = [];
+        snap.forEach((d) => {
+          const v = d.data();
+          const u = cleanUrl(v.url);
+          if (u && v.name) list.push({ name: String(v.name), url: u });
+        });
+        renderPublicSites(list.length ? list : DEFAULT_SITES);
+      },
+      () => renderPublicSites(DEFAULT_SITES)
+    );
+  } else {
+    renderPublicSites(DEFAULT_SITES);
+  }
+
+  /* ----- Liquid glass lens for skills (text lives inside the glass) ----- */
+  (function skills() {
+    const stage = $("stage"), lens = $("lens"), hl = $("hl");
+    const body = $("lensBody"), txt = $("lensText");
+    const chips = Array.from(stage.querySelectorAll(".chip"));
+    const items = Array.from(stage.querySelectorAll(".chip, .group h3"));
+    items.forEach((el) => { el._shift = 0; });
+    let current = null;
+
+    /* position of an element inside the stage, ignoring any transform */
+    function offs(el) {
+      let x = 0, y = 0, n = el;
+      while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { x: x, y: y };
+    }
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    /* mode: "smooth" (slide), "first" (glass appears in place), "instant" (resize) */
+    function layout(mode) {
+      if (!current) return;
+      if (mode === "instant") stage.classList.add("noanim");
+      if (mode === "first") { lens.style.transition = "none"; hl.style.transition = "none"; }
+
+      const sw = stage.clientWidth;
+      const panelW = Math.min(sw - 16, 480);
+      body.style.width = panelW + "px";
+      const bodyH = body.offsetHeight;
+
+      const o = offs(current), cw = current.offsetWidth, ch = current.offsetHeight;
+      const padY = 8;
+      const left = clamp(o.x - 12, 8, Math.max(8, sw - 8 - panelW));
+      const top = o.y - padY;
+      const head = ch + padY * 2;
+
+      body.style.top = (head - 2) + "px";
+      lens.style.width = panelW + "px";
+      lens.style.height = (head + bodyH) + "px";
+      lens.style.transform = "translate(" + left + "px," + top + "px) scale(1)";
+
+      hl.style.width = (cw + 14) + "px";
+      hl.style.height = (ch + 14) + "px";
+      hl.style.transform = "translate(" + (o.x - 7) + "px," + (o.y - 7) + "px) scale(1)";
+
+      /* make room: everything below the chosen row moves down */
+      const extra = bodyH + 8;
+      items.forEach((el) => {
+        const below = offs(el).y >= o.y + ch - 2;
+        el._shift = below ? extra : 0;
+        el.style.transform = below ? "translateY(" + extra + "px)" : "";
+      });
+      stage.style.paddingBottom = (24 + extra) + "px";
+
+      if (mode === "first") {
+        void lens.offsetWidth;
+        lens.style.transition = ""; hl.style.transition = "";
+        lens.classList.add("on"); hl.classList.add("on");
+      }
+      if (mode === "instant") { void stage.offsetWidth; stage.classList.remove("noanim"); }
+    }
+
+    function select(btn) {
+      if (btn === current) return;
+      const first = current === null;
+      chips.forEach((c) => {
+        const on = c === btn;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      current = btn;
+
+      txt.textContent = INFO[btn.dataset.key].text;
+      txt.classList.remove("swap");
+      void txt.offsetWidth;
+      txt.classList.add("swap");
+
+      layout(first ? "first" : "smooth");
+
+      lens.classList.remove("wob");
+      void lens.offsetWidth;
+      lens.classList.add("wob");
+    }
+
+    chips.forEach((c) => c.addEventListener("click", () => select(c)));
+    window.addEventListener("resize", () => layout("instant"));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => layout("instant"));
+    }
+  })();
+
+  /* ----- Floating nav island ----- */
+  (function island() {
+    const bar = $("island"), pill = $("pill");
+    const btns = Array.from(bar.querySelectorAll(".nav-btn"));
+    let active = btns[0];
+
+    function movePill(btn, animate) {
+      if (!animate) pill.style.transition = "none";
+      pill.style.width = btn.offsetWidth + "px";
+      pill.style.transform = "translateX(" + btn.offsetLeft + "px)";
+      if (!animate) { void pill.offsetWidth; pill.style.transition = ""; }
+    }
+    function setActive(btn) {
+      if (btn === active) return;
+      active.classList.remove("active");
+      btn.classList.add("active");
+      active = btn;
+      movePill(btn, true);
+    }
+
+    btns.forEach((b) => b.addEventListener("click", () => {
+      setActive(b);
+      lockSpy = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { lockSpy = false; }, 900);
+      $(b.dataset.target).scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+
+    /* Highlight the section currently in view */
+    let lockSpy = false, lockTimer = null;
+    function spy() {
+      if (lockSpy) return;
+      const mid = window.innerHeight * 0.4;
+      let best = btns[0];
+      btns.forEach((b) => {
+        const r = $(b.dataset.target).getBoundingClientRect();
+        if (r.top <= mid) best = b;
+      });
+      setActive(best);
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    window.addEventListener("resize", () => movePill(active, false));
+    movePill(active, false);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => movePill(active, false));
+    }
+  })();
+}
+
+/* =========================================================
+   ADMIN PAGE
+   ========================================================= */
+if (isAdmin) {
+  if (!configured) {
+    $("setupWarn").classList.remove("hidden");
+    $("loginCard").classList.add("hidden");
+  } else {
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setMsg($("loginMsg"), "Logging in...");
+      try {
+        await auth.signInWithEmailAndPassword($("email").value.trim(), $("password").value);
+        setMsg($("loginMsg"), "");
+      } catch (err) {
+        setMsg($("loginMsg"), "Wrong email or password. Try again.", "err");
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => auth.signOut());
+
+    auth.onAuthStateChanged((user) => {
+      $("loginCard").classList.toggle("hidden", !!user);
+      $("panel").classList.toggle("hidden", !user);
+      if (user) $("password").value = "";
+    });
+
+    $("addForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("siteName").value.trim();
+      const url = cleanUrl($("siteUrl").value);
+      if (!name) return setMsg($("addMsg"), "Enter a website name.", "err");
+      if (!url) return setMsg($("addMsg"), "That link does not look right.", "err");
+      setMsg($("addMsg"), "Adding...");
+      try {
+        await db.collection("sites").add({
+          name, url, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        $("siteName").value = "";
+        $("siteUrl").value = "";
+        setMsg($("addMsg"), "Website added.", "ok");
+      } catch (err) {
+        setMsg($("addMsg"), "Could not add. Check your Firestore rules and that you are logged in as admin.", "err");
+      }
+    });
+
+    db.collection("sites").orderBy("createdAt", "asc").onSnapshot((snap) => {
+      const box = $("adminList");
+      box.textContent = "";
+      if (snap.empty) {
+        const p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = "No websites added yet. Add your first one above.";
+        box.appendChild(p);
+        return;
+      }
+      snap.forEach((d) => {
+        const v = d.data();
+        const row = document.createElement("div");
+        row.className = "row";
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const s = document.createElement("strong");
+        s.textContent = v.name || "";
+        const u = document.createElement("span");
+        u.textContent = v.url || "";
+        meta.append(s, u);
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del";
+        del.textContent = "Delete";
+        del.addEventListener("click", async () => {
+          if (!confirm("Delete " + (v.name || "this website") + "?")) return;
+          try { await db.collection("sites").doc(d.id).delete(); }
+          catch (err) { alert("Could not delete. Are you logged in as admin?"); }
+        });
+        row.append(meta, del);
+        box.appendChild(row);
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>
