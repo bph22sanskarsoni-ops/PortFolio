@@ -357,7 +357,7 @@
   <main class="wrap admin">
     <h1>Admin panel</h1>
     <p class="sub">Manage the websites shown on your page.</p>
-    <a class="back" href="/">Back to my page</a>
+    <a class="back" href="../">Back to my page</a>
 
     <div class="card glass hidden" id="setupWarn">
       <h2>Firebase is not set up yet</h2>
@@ -486,8 +486,8 @@ function niceHost(u) { try { return new URL(u).host; } catch (e) { return u; } }
 function setMsg(el, text, type) { el.textContent = text || ""; el.className = "msg" + (type ? " " + type : ""); }
 
 /* ---------------- routing ---------------- */
-const path = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
-const isAdmin = path === ADMIN_PATH;
+const lastSegment = location.pathname.replace(/\/+$/g, "").split("/").pop().toLowerCase();
+const isAdmin = lastSegment === ADMIN_PATH;
 $("publicView").classList.toggle("hidden", isAdmin);
 $("adminView").classList.toggle("hidden", !isAdmin);
 if (isAdmin) document.title = "Admin";
